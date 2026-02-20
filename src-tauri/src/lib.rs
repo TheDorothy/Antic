@@ -12,6 +12,14 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        .setup(|app| {
+            // Auto-register shortcut on startup
+            let handle = app.handle().clone();
+            if let Err(e) = shorthand::register_shortcut(handle) {
+                eprintln!("Failed to register shortcut: {}", e);
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             // Shorthand commands
             shorthand::register_shortcut,
