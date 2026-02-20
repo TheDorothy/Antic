@@ -23,3 +23,24 @@ tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
+# 屏幕/窗口相关 (Windows API)
+windows = { version = "0.58", features = [
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+] }
+
+# 异步运行时
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+
+# 日志
+log = "0.4"
+env_logger = "0.11"
+
+# 图像处理
+image = "0.25"
+
+# 哈希计算
+imagehash = "0.3"
+

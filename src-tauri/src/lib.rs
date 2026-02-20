@@ -43,9 +43,15 @@ pub fn run() {
             // Monitor commands
             monitor::get_monitors,
             monitor::get_primary_monitor,
+            monitor::capture_screen,
+            monitor::check_screen_change,
+            monitor::set_monitored_region,
             monitor::start_monitoring,
             monitor::stop_monitoring,
             monitor::is_monitoring,
+            monitor::set_check_interval,
+            monitor::get_monitoring_status,
+            monitor::reset_monitoring,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
