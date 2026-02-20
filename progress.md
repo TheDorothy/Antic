@@ -2,6 +2,20 @@
 
 ## 2026-02-20
 
+### LRU 翻译缓存模块 ✅ 已完成
+
+**实现内容**:
+- 使用 `lru` crate 实现 LRU 缓存，容量 10000 条
+- 位置无关缓存（MD5 key）
+- 命中率统计 (hits, misses, hit_rate)
+- 线程安全（使用 once_cell + Mutex）
+- API: get_cached, set_cache, clear_cache, get_cache_stats, get_all_cache
+
+**提交**: `47029f5` - feat: 实现 LRU 翻译缓存模块
+- 提交 `f21366f` - fix: 集成翻译模块与缓存
+
+---
+
 ### MVP 版本规划
 
 **目标**: 实现 Antic MVP 版本 - 开箱即用的桌面实时翻译工具
